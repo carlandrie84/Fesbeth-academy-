@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Notices admin | Fesbeth Academy</title>
+<style>:root{color-scheme:light dark;--g:#14532d}body{margin:0;font:16px/1.5 system-ui,"Segoe UI",sans-serif;background:Canvas;color:CanvasText}main{max-width:560px;margin:0 auto;padding:20px 16px 60px}h1{font-size:24px;margin:8px 0}h2{font-size:18px;margin:28px 0 8px}
+input,select,textarea,button{font:inherit;width:100%;box-sizing:border-box;padding:12px;margin:0 0 10px;border:1px solid #8886;border-radius:6px;background:Field;color:FieldText}label{display:block;font-weight:600;margin-bottom:4px}button{background:var(--g);color:#fff;border:0;font-weight:700;cursor:pointer}button:disabled{opacity:.6}button.alt{background:#8884;color:inherit;width:auto;padding:8px 12px;margin:0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #8884}.note{font-size:14px;opacity:.8}#msg{font-weight:600;margin-top:12px}[hidden]{display:none!important}</style></head>
+<body><main><h1>Fesbeth Academy notices</h1><p class="note">Only the school administrator can sign in here.</p>
+<div id="login" hidden><h2>Sign in</h2><label for="em">Email</label><input id="em" type="email" autocomplete="username"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"><button id="si">Sign in</button></div>
+<div id="app" hidden>
+<h2>New notice or report</h2>
+<label for="pt">Type</label><select id="pt"><option value="announcement">Announcement</option><option value="report">Report</option></select>
+<label for="ti">Title</label><input id="ti"><label for="da">Date</label><input id="da" type="date"><label for="tx">Details</label><textarea id="tx" rows="5"></textarea>
+<label for="im">Picture (optional)</label><input id="im" type="file" accept="image/*"><label for="dc">Document, PDF under 500 KB (optional)</label><input id="dc" type="file" accept="application/pdf">
+<button id="go">Publish notice</button><h2>Published notices</h2><div id="ls"></div><button class="alt" id="out" style="margin-top:20px">Sign out</button></div>
+<p id="msg" role="status"></p></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,addDoc,deleteDoc,doc,query,orderBy,limit,getDocs,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+const $=s=>document.querySelector(s),say=t=>{$('#msg').textContent=t};
+if(firebaseConfig.apiKey==='PASTE'){say('Firebase is not set up yet.');throw new Error('setup')}
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const readB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
+async function render(){const box=$('#ls');box.textContent='Loading…';try{const s=await getDocs(query(collection(db,'notices'),orderBy('createdAt','desc'),limit(30)));box.textContent='';if(s.empty){box.textContent='No notices yet.';return}
+ s.forEach(d=>{const p=d.data(),r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=(p.date||'')+' · '+p.title;const b=document.createElement('button');b.className='alt';b.textContent='Delete';
+ b.onclick=async()=>{if(!confirm('Delete this notice?'))return;b.disabled=true;try{await deleteDoc(doc(db,'notices',d.id));say('Deleted.');render()}catch(e){say('Could not delete.');b.disabled=false}};r.append(t,b);box.append(r)})}catch(e){box.textContent='Could not load notices.'}}
+onAuthStateChanged(auth,u=>{$('#login').hidden=!!u;$('#app').hidden=!u;if(u){$('#da').value=new Date().toISOString().slice(0,10);render()}});
+$('#si').onclick=async()=>{say('Signing in…');try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);$('#pw').value='';say('')}catch(e){say('Wrong email or password.')}};
+$('#out').onclick=()=>signOut(auth);
+$('#go').onclick=async()=>{const title=$('#ti').value.trim();if(!title){say('Please add a title.');return}
+ const b=$('#go');b.disabled=true;try{let img='',docData='',docName='';const im=$('#im').files[0],dc=$('#dc').files[0];
+  if(im)img=await shrink(im);
+  if(dc){if(dc.size>500*1024)throw new Error('The PDF is over 500 KB. Please compress it first.');docData=await readB64(dc);docName=dc.name.replace(/\.pdf$/i,'')}
+  const text=$('#tx').value.trim();if(img.length+docData.length+text.length+title.length>900000)throw new Error('The picture and document are too large together.');
+  await addDoc(collection(db,'notices'),{type:$('#pt').value,title,date:$('#da').value,text,img,doc:docData,docName,createdAt:serverTimestamp()});
+  say('Published. It is now on the notices page.');['#ti','#tx','#im','#dc'].forEach(s=>$(s).value='');render()}
+ catch(e){say('Could not publish: '+(e.message||e))}b.disabled=false};
+</script></body></html>
