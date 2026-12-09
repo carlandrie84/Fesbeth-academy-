@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notices | Fesbeth Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--g:#14532d;--gold:#e5bd68}*{box-sizing:border-box}body{margin:0;font:16px/1.6 "DM Sans",system-ui,sans-serif;background:Canvas;color:CanvasText}
+header{background:var(--g);color:#fff;padding:20px 16px 26px}.in{max-width:760px;margin:0 auto}.top{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:700;letter-spacing:.08em;margin-bottom:18px}.top a{color:#fff;text-decoration:none}
+h1{font:700 clamp(32px,7vw,46px)/1.1 "Playfair Display",serif;margin:0 0 6px}h1 em{color:var(--gold)}header p{margin:0;color:#d6e6da}
+main{max-width:760px;margin:0 auto;padding:24px 16px 60px;display:grid;gap:18px}
+article{border:1px solid #8884;border-top:4px solid var(--g);border-radius:6px;padding:22px}.tag{font-size:11px;letter-spacing:.16em;font-weight:700;color:#6b8f3b;margin:0 0 8px}article h2{font:600 24px/1.25 "Playfair Display",serif;margin:0 0 10px}article p{margin:0 0 12px;white-space:pre-wrap}
+article img{width:100%;max-height:380px;object-fit:cover;border-radius:4px;display:block;margin:0 0 14px}.doc{display:inline-block;background:var(--g);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:4px}.msg{opacity:.75}</style></head>
+<body><header><div class="in"><div class="top"><a href="./">← FESBETH ACADEMY</a><span>KAKAMEGA</span></div><h1>School <em>notices</em></h1><p>Announcements and reports from the school office.</p></div></header>
+<main id="list"><p class="msg">Loading notices…</p></main>
+<footer style="max-width:760px;margin:0 auto;padding:0 16px 34px;font-size:13px;opacity:.75"><a href="./" style="color:inherit">← Back to the school website</a> · <a href="notices-admin.html" style="color:inherit">Staff login</a></footer>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getFirestore,collection,query,orderBy,limit,getDocs} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+const box=document.getElementById('list');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+try{
+ if(firebaseConfig.apiKey==='PASTE')throw new Error('setup');
+ const db=getFirestore(initializeApp(firebaseConfig));
+ const snap=await getDocs(query(collection(db,'notices'),orderBy('createdAt','desc'),limit(30)));
+ box.textContent='';
+ if(snap.empty)box.append(el('p','msg','No notices yet. Please check back soon.'));
+ snap.forEach(d=>{const p=d.data(),a=el('article');
+  a.append(el('p','tag',(p.type==='report'?'REPORT':'ANNOUNCEMENT')+(p.date?' · '+p.date:'')),el('h2',0,p.title||''));
+  if(typeof p.img==='string'&&p.img.startsWith('data:image/jpeg;base64,')){const i=el('img');i.src=p.img;i.alt=p.title||'';a.append(i)}
+  if(p.text)a.append(el('p',0,p.text));
+  if(typeof p.doc==='string'&&p.doc.startsWith('data:application/pdf;base64,')){const l=el('a','doc','Download '+(p.docName||'document'));l.href=p.doc;l.download=(p.docName||'document')+'.pdf';a.append(l)}
+  box.append(a)});
+}catch(e){box.textContent='';box.append(el('p','msg',e.message==='setup'?'Notices are not set up yet.':'Notices could not be loaded. Please try again later.'))}
+</script></body></html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Staff area | Fesbeth Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--g:#14532d;--gold:#e5bd68}*{box-sizing:border-box}body{margin:0;font:18px/1.55 "DM Sans",system-ui,sans-serif;background:Canvas;color:CanvasText}
+header{background:var(--g);color:#fff;padding:14px 16px}.hd{max-width:640px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.hd b{font:700 19px "Playfair Display",serif}.hd a{color:#fff;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:22px 16px 70px}h1{font:700 30px/1.15 "Playfair Display",serif;margin:6px 0 6px}h2{font:700 22px "Playfair Display",serif;margin:36px 0 10px}.lead{margin:0 0 22px;opacity:.8}
+.step{display:flex;gap:14px;margin:0 0 22px}.n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:700}.step>div{flex:1;min-width:0}
+label.t{display:block;font-weight:700;margin-bottom:2px}.hint{font-size:15px;opacity:.7;margin:0 0 8px}
+input,textarea,select{width:100%;padding:14px;font:inherit;border:2px solid #8886;border-radius:8px;background:Field;color:FieldText}textarea{min-height:130px}
+.btn{display:block;width:100%;min-height:54px;padding:14px;font:700 18px "DM Sans",sans-serif;background:var(--g);color:#fff;border:0;border-radius:8px;cursor:pointer;margin:6px 0}.btn:disabled{opacity:.55}.btn.alt{background:#8883;color:inherit}.btn.sm{display:inline-block;width:auto;min-height:40px;padding:8px 14px;font-size:15px;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tog{padding:14px 8px;text-align:center;font-weight:700;border:2px solid #8886;border-radius:8px;cursor:pointer;background:transparent;color:inherit;font:inherit;font-weight:700}.tog[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.pick{display:block;text-align:center;padding:14px;border:2px dashed #8888;border-radius:8px;font-weight:700;cursor:pointer;margin-bottom:8px}.chosen{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px;margin-bottom:8px}.chosen span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv{border:1px solid #8884;border-top:4px solid var(--g);border-radius:8px;padding:18px;margin:6px 0 16px}.pv .tag{font-size:12px;letter-spacing:.14em;font-weight:700;color:#6b8f3b;margin:0 0 6px}.pv h3{font:600 22px/1.25 "Playfair Display",serif;margin:0 0 8px}.pv p{margin:0 0 10px;white-space:pre-wrap}.pv img{width:100%;max-height:260px;object-fit:cover;border-radius:6px;margin-bottom:10px;display:block}.pv .doc{display:inline-block;background:var(--g);color:#fff;padding:8px 14px;border-radius:6px;font-size:15px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #8884}.row small{display:block;opacity:.7;font-size:14px}
+#msg{padding:14px;border-radius:8px;margin:12px 0;font-weight:600}#msg.ok{background:#14532d22;border:2px solid var(--g)}#msg.err{background:#b3202f22;border:2px solid #b3202f}
+.link{background:none;border:0;color:inherit;text-decoration:underline;font:inherit;cursor:pointer;padding:6px 0}[hidden]{display:none!important}</style></head>
+<body><header><div class="hd"><b>Fesbeth Academy · Staff area</b><a href="./">View the website</a></div></header>
+<main>
+<div id="msg" role="status" hidden></div>
+<section id="login" hidden><h1>Staff sign in</h1><p class="lead">Sign in to post notices on the school website.</p>
+<div class="step"><div><label class="t" for="em">Your email</label><input id="em" type="email" autocomplete="username" inputmode="email"></div></div>
+<div class="step"><div><label class="t" for="pw">Your password</label><input id="pw" type="password" autocomplete="current-password"><button class="link" id="sh" type="button">Show password</button></div></div>
+<button class="btn" id="si">Sign in</button><button class="link" id="fp" type="button">I forgot my password</button></section>
+<section id="app" hidden>
+<div class="row" style="border:0;padding-top:0"><span id="who"></span><button class="btn alt sm" id="out">Sign out</button></div>
+<div id="done" hidden><h1>Done! Your notice is live.</h1><p class="lead">Visitors can now see it on the school website.</p><a class="btn" href="notices.html" style="text-align:center;text-decoration:none">See it on the website</a><button class="btn alt" id="again">Post another notice</button></div>
+<div id="form"><h1>Post a notice</h1><p class="lead">Fill in the boxes below. You can check how it looks before you publish.</p>
+<div class="step"><span class="n">1</span><div><span class="t label" style="font-weight:700">What are you posting?</span><div class="two" style="margin-top:6px"><button class="tog" id="t1" type="button" aria-pressed="true">Announcement</button><button class="tog" id="t2" type="button" aria-pressed="false">Report</button></div></div></div>
+<div class="step"><span class="n">2</span><div><label class="t" for="ti">Heading</label><p class="hint">A short title, for example: Term 1 opening day</p><input id="ti" maxlength="120"></div></div>
+<div class="step"><span class="n">3</span><div><label class="t" for="tx">Message</label><p class="hint">Write what parents need to know.</p><textarea id="tx"></textarea></div></div>
+<div class="step"><span class="n">4</span><div><span class="t" style="font-weight:700;display:block">Add a picture or document</span><p class="hint">Optional. Documents must be PDF files under 500 KB.</p>
+<label class="pick" for="im">Choose a picture</label><input id="im" type="file" accept="image/*" hidden><div class="chosen" id="ci" hidden><span></span><button class="link" id="ri" type="button">Remove</button></div>
+<label class="pick" for="dc">Choose a PDF document</label><input id="dc" type="file" accept="application/pdf" hidden><div class="chosen" id="cd" hidden><span></span><button class="link" id="rd" type="button">Remove</button></div></div></div>
+<div class="step"><span class="n">5</span><div><label class="t" for="da">Date shown on the notice</label><p class="hint">Today's date is filled in for you.</p><input id="da" type="date"></div></div>
+<h2 style="margin-top:8px">This is how it will look</h2><div class="pv" id="pv"></div>
+<button class="btn" id="go">Publish on the website</button></div>
+<h2>Notices on the website</h2><div id="ls"></div>
+</section></main>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,sendPasswordResetEmail} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+import {getFirestore,collection,addDoc,deleteDoc,doc,query,orderBy,limit,getDocs,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+import {firebaseConfig} from './firebase-config.js';
+const $=s=>document.querySelector(s);let type='announcement',imgUrl='';
+const say=(t,k)=>{const m=$('#msg');m.textContent=t||'';m.className=k||'';m.hidden=!t;if(t)m.scrollIntoView({block:'nearest'})};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const readB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+async function shrink(f){const bm=await createImageBitmap(f),k=Math.min(1,1000/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.7)}
+const friendly=e=>{const c=(e&&e.code)||'';if(/permission-denied/.test(c))return 'This account is not allowed to post notices. Please sign in with the school administrator account.';if(/network/.test(c))return 'There is no internet connection. Please check it and try again.';return e&&e.message&&!c?e.message:'Something went wrong. Please try again, and tell the website helper if it keeps happening.'};
+function pv(){const b=$('#pv');b.textContent='';const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+ b.append(el('p','tag',(type==='report'?'REPORT':'ANNOUNCEMENT')+' · '+($('#da').value||'')),el('h3',0,$('#ti').value.trim()||'Your heading will show here'));
+ if(imgUrl){const i=el('img');i.src=imgUrl;b.append(i)}
+ b.append(el('p',0,$('#tx').value.trim()||'Your message will show here.'));
+ const d=$('#dc').files[0];if(d)b.append(el('span','doc','Download '+d.name.replace(/\.pdf$/i,'')))}
+function setType(t){type=t;$('#t1').setAttribute('aria-pressed',t==='announcement');$('#t2').setAttribute('aria-pressed',t==='report');pv()}
+$('#t1').onclick=()=>setType('announcement');$('#t2').onclick=()=>setType('report');
+['#ti','#tx','#da'].forEach(s=>$(s).addEventListener('input',pv));
+function chosen(inp,box,name){box.hidden=!inp.files[0];box.firstElementChild.textContent=inp.files[0]?inp.files[0].name:''}
+$('#im').onchange=e=>{if(imgUrl)URL.revokeObjectURL(imgUrl);const f=e.target.files[0];imgUrl=f?URL.createObjectURL(f):'';chosen($('#im'),$('#ci'));pv()};
+$('#dc').onchange=()=>{const f=$('#dc').files[0];if(f&&f.size>500*1024){say('That PDF is bigger than 500 KB. Please make it smaller, or send a picture of it instead.','err');$('#dc').value=''}else say('');chosen($('#dc'),$('#cd'));pv()};
+$('#ri').onclick=()=>{$('#im').value='';$('#im').onchange({target:$('#im')})};$('#rd').onclick=()=>{$('#dc').value='';$('#dc').onchange()};
+async function render(){const box=$('#ls');box.textContent='Loading…';try{const s=await getDocs(query(collection(db,'notices'),orderBy('createdAt','desc'),limit(30)));box.textContent='';if(s.empty){box.textContent='No notices yet.';return}
+ s.forEach(d=>{const p=d.data(),r=document.createElement('div');r.className='row';const t=document.createElement('span');t.textContent=p.title;const sm=document.createElement('small');sm.textContent=(p.type==='report'?'Report':'Announcement')+' · '+(p.date||'');t.append(sm);const b=document.createElement('button');b.className='btn alt sm';b.textContent='Delete';
+ b.onclick=async()=>{if(!confirm('Remove "'+p.title+'" from the website?'))return;b.disabled=true;try{await deleteDoc(doc(db,'notices',d.id));say('The notice was removed.','ok');render()}catch(e){say(friendly(e),'err');b.disabled=false}};r.append(t,b);box.append(r)})}catch(e){box.textContent=friendly(e)}}
+function reset(){['#ti','#tx'].forEach(s=>$(s).value='');$('#im').value='';$('#dc').value='';if(imgUrl)URL.revokeObjectURL(imgUrl);imgUrl='';chosen($('#im'),$('#ci'));chosen($('#dc'),$('#cd'));$('#da').value=new Date().toISOString().slice(0,10);setType('announcement')}
+onAuthStateChanged(auth,u=>{$('#login').hidden=!!u;$('#app').hidden=!u;if(u){$('#who').textContent='Signed in as '+u.email;$('#da').value=new Date().toISOString().slice(0,10);pv();render()}});
+$('#sh').onclick=()=>{const p=$('#pw');p.type=p.type==='password'?'text':'password';$('#sh').textContent=p.type==='password'?'Show password':'Hide password'};
+$('#si').onclick=async()=>{say('Signing in…');try{await signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value);$('#pw').value='';say('')}catch(e){say(/network/.test(e.code||'')?friendly(e):'The email or password is not right. Please check them and try again.','err')}};
+$('#fp').onclick=async()=>{const e=$('#em').value.trim();if(!e){say('Type your email in the box above first, then tap this again.','err');return}try{await sendPasswordResetEmail(auth,e);say('We sent a link to '+e+'. Open that email to choose a new password.','ok')}catch(x){say('We could not send the email. Please check the address.','err')}};
+$('#out').onclick=()=>{signOut(auth);say('')};
+$('#again').onclick=()=>{$('#done').hidden=true;$('#form').hidden=false;say('')};
+$('#go').onclick=async()=>{const title=$('#ti').value.trim(),text=$('#tx').value.trim();if(!title){say('Please type a heading first.','err');$('#ti').focus();return}if(!text){say('Please write your message first.','err');$('#tx').focus();return}
+ const b=$('#go');b.disabled=true;say('Publishing… please wait.');try{let img='',d='',dn='';const im=$('#im').files[0],dc=$('#dc').files[0];
+  if(im)img=await shrink(im);if(dc){d=await readB64(dc);dn=dc.name.replace(/\.pdf$/i,'')}
+  if(img.length+d.length+text.length+title.length>900000)throw new Error('The picture and document are too big together. Please remove one of them.');
+  await addDoc(collection(db,'notices'),{type,title,date:$('#da').value,text,img,doc:d,docName:dn,createdAt:serverTimestamp()});
+  say('');reset();$('#form').hidden=true;$('#done').hidden=false;window.scrollTo(0,0);render()}
+ catch(e){say(friendly(e),'err')}b.disabled=false};
+</script></body></html>
