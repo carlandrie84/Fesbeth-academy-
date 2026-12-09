@@ -76,12 +76,15 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .seg{display:flex;max-width:640px;border-radius:4px;overflow:hidden;margin:10px 0}.seg span{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 6px;font:700 11px/1.2 var(--sans);color:#fff}
 .uni-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}.up{display:flex;justify-content:space-between;gap:12px;border:1px solid #e7e9e2;border-radius:6px;padding:12px 14px;font-size:14px}
 .pay th,.pay td{text-align:left!important}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .up{border-color:#26382d}:root:not([data-theme="light"]) .chip span{color:#a9b9ad}:root:not([data-theme="light"]) .bar{background:#26382d}:root:not([data-theme="light"]) .bar i{background:#74c69d}}:root[data-theme="dark"] .chip,:root[data-theme="dark"] .up{border-color:#26382d}:root[data-theme="dark"] .chip span{color:#a9b9ad}:root[data-theme="dark"] .bar{background:#26382d}:root[data-theme="dark"] .bar i{background:#74c69d}</style></head><body>
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip,:root:not([data-theme="light"]) .up{border-color:#26382d}:root:not([data-theme="light"]) .chip span{color:#a9b9ad}:root:not([data-theme="light"]) .bar{background:#26382d}:root:not([data-theme="light"]) .bar i{background:#74c69d}}:root[data-theme="dark"] .chip,:root[data-theme="dark"] .up{border-color:#26382d}:root[data-theme="dark"] .chip span{color:#a9b9ad}:root[data-theme="dark"] .bar{background:#26382d}:root[data-theme="dark"] .bar i{background:#74c69d}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:16px}.mg figure{margin:0}.mg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}.mg figcaption{font-size:12px;color:#788078;padding-top:5px}#more[hidden]{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mg figcaption{color:#a9b9ad}}:root[data-theme="dark"] .mg figcaption{color:#a9b9ad}
+</style></head><body>
 <div class="topline"><div class="wrap topline-inner"><span>Kakamega, Kenya</span><span>For academic excellence</span></div></div>
 <header class="header"><div class="wrap nav-wrap">
 <a class="brand" href="#home" aria-label="Fesbeth Academy home"><span class="brand-mark">FA</span><span><b>FESBETH</b><small>ACADEMY</small></span></a>
 <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#learning">Learning</a><a href="#life">School life</a><a href="#gallery">Gallery</a><a href="#news">News</a><a href="#admissions">Admissions</a><a class="nav-cta" href="#contact">Admissions &amp; contact</a></nav>
+<nav class="nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#learning">Learning</a><a href="#life">School life</a><a href="#gallery">Gallery</a><a href="#news">Notices</a><a href="#admissions">Admissions</a><a class="nav-cta" href="#contact">Admissions &amp; contact</a></nav>
 </div></header>
 <main>
 <section class="hero" id="home"><img class="hero-photo" src="images/photo-01.jpg" alt="The Fesbeth Academy main building and fountain"><div class="hero-shade"></div>
@@ -135,7 +138,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <figure><img src="images/photo-09.jpg" alt="Fesbeth learners gathered on the field" loading="lazy"><figcaption>On the field</figcaption></figure>
 <figure><img src="images/photo-10.jpg" alt="A learner singing at the Fesbeth talent show" loading="lazy"><figcaption>Talent show</figcaption></figure>
 <figure><img src="images/photo-01.jpg" alt="The Fesbeth Academy main building and fountain" loading="lazy"><figcaption>Our campus</figcaption></figure>
-</div></div></section>
+</div>
+<div id="more" hidden><h3 class="sub">More photos</h3><div class="mg" id="mg"></div></div>
+</div></section>
 
 <section class="intro section" id="events"><div class="wrap">
 <div class="section-heading"><div><p class="eyebrow green">UPCOMING</p><h2>Dates to<br><em>remember.</em></h2></div><p class="section-side">Interview dates for the 2027 intake.</p></div>
@@ -197,7 +202,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </main>
 <footer class="footer"><div class="wrap footer-cols"><div><a class="brand footer-brand" href="#home"><span class="brand-mark">FA</span><span><b>FESBETH</b><small>ACADEMY</small></span></a><p class="fmot">FOR ACADEMIC EXCELLENCE</p></div>
 <div class="fl"><h4>Our sections</h4><a href="#learning">Kindergarten</a><a href="#learning">Primary</a><a href="#learning">Junior Secondary</a><a href="#learning">High School</a></div>
-<div class="fl"><h4>Quick links</h4><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#news">News</a><a href="#admissions">Admissions</a><a href="#fees">Fees</a></div>
+<div class="fl"><h4>Quick links</h4><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#news">Notices</a><a href="#admissions">Admissions</a><a href="#fees">Fees</a></div>
 <div class="fl"><h4>Contact</h4><a data-k="phone" href="tel:+254722583300">0722 583300</a><a data-k="email" href="mailto:fesbethacademy@gmail.com">fesbethacademy@gmail.com</a><span data-k="box">P.O. Box 1843, Kakamega</span><span>Otiende Estate, Kakamega</span></div></div>
 <div class="wrap fbottom"><small>© <span id="year"></span> Fesbeth Academy, Kakamega</small></div></footer>
 <script>function initCounters(){const y=new Date().getFullYear();document.querySelectorAll('[data-years]').forEach(e=>e.dataset.count=y-e.dataset.years);
@@ -216,7 +221,27 @@ function card(p){const a=el('article','path-card post');a.append(el('p','lvl',(p
  if(p.text){const t=el('p',0,p.text);t.style.whiteSpace='pre-wrap';a.append(t)}
  if(ok(p.doc)){const l=el('a','doc','Open '+(p.docName||'document'));l.href=p.doc;l.target='_blank';l.rel='noopener';a.append(l)}
  return a}
-fetch('posts.json').then(r=>r.json()).then(L=>{const b=$('#posts');b.textContent='';
- if(!L.length)throw 0;L.sort((a,b)=>b.date.localeCompare(a.date)).forEach(p=>b.append(card(p)))}).catch(()=>{$('#posts').textContent='';$('#posts').append(el('p','note','No announcements yet.'))});
-initCounters();</script>
+(async()=>{const b=$('#posts');try{
+ const [A,F,C]=await Promise.all([import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js'),import('./firebase-config.js')]);
+ const db=F.getFirestore(A.initializeApp(C.firebaseConfig));
+ const s=await F.getDocs(F.query(F.collection(db,'notices'),F.orderBy('createdAt','desc'),F.limit(6)));
+ b.textContent='';
+ if(s.empty){b.append(el('p','note','No notices yet. Please check back soon.'));return}
+ s.forEach(d=>{const p=d.data(),a=el('article','path-card post');a.append(el('p','lvl',(p.type==='report'?'REPORT':'ANNOUNCEMENT')+(p.date?' · '+p.date:'')),el('h3',0,p.title||''));
+  if(typeof p.img==='string'&&p.img.startsWith('data:image/jpeg;base64,')){const i=el('img');i.src=p.img;i.alt=p.title||'';i.loading='lazy';a.append(i)}
+  if(p.text){const t=el('p',0,p.text);t.style.whiteSpace='pre-wrap';a.append(t)}
+  if(typeof p.doc==='string'&&p.doc.startsWith('data:application/pdf;base64,')){const l=el('a','doc','Download '+(p.docName||'document'));l.href=p.doc;l.download=(p.docName||'document')+'.pdf';a.append(l)}
+  b.append(a)});
+ const m=el('p');m.style.cssText='grid-column:1/-1;margin-top:10px';const k=el('a','btn btn-gold','See all notices \u2192');k.href='notices.html';m.append(k);b.append(m)
+}catch(e){b.textContent='';b.append(el('p','note','Notices are not available right now.'))}})();
+initCounters();
+(async function(){try{const o=location.hostname.split('.')[0],r=location.pathname.split('/')[1];if(!/github\.io$/.test(location.hostname)||!r)return;
+const res=await fetch('https://api.github.com/repos/'+o+'/'+r+'/contents/gallery');if(!res.ok)return;
+const L=(await res.json()).filter(f=>f.type==='file'&&/\.(jpe?g|png|webp|gif)$/i.test(f.name)).sort((a,b)=>b.name.localeCompare(a.name)).slice(0,60);
+if(!L.length)return;const g=$('#mg');
+for(const f of L){const a=el('a');a.href='gallery/'+encodeURIComponent(f.name);a.target='_blank';a.rel='noopener';const i=el('img');i.src=a.href;i.loading='lazy';
+ const cap=f.name.replace(/\.[^.]+$/,'').replace(/^\d{4}-\d{2}(-\d{2})?[-_ ]*/,'').replace(/[-_]+/g,' ').trim();i.alt=cap||'School photo';a.append(i);
+ const fig=el('figure');fig.append(a);if(cap)fig.append(el('figcaption',0,cap));g.append(fig)}
+$('#more').hidden=false}catch(e){}})();
+</script>
 </body></html>
